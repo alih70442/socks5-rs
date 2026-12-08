@@ -7,7 +7,7 @@ COPY src ./src
 RUN cargo build --release
 
 FROM scratch
-COPY --from=build /src/target/release/socks5 /socks5
+COPY --from=build /src/target/release/socks5-rs /socks5-rs
 USER 65534:65534
 EXPOSE 1080
-ENTRYPOINT ["/socks5"]
+ENTRYPOINT ["/socks5-rs"]
